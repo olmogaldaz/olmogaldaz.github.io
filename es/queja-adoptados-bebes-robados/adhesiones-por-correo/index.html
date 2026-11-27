@@ -185,7 +185,7 @@ function validarEntradaAdhesion(entrada) {
       valores.documento = documento;
       const formato = tipo === "NIF" ? /^\d{8}[A-Z]$/ : /^[XYZ]\d{7}[A-Z]$/;
       if (!formato.test(documento)) errores.documento = tipo === "NIF"
-        ? "Introduce un NIF de ocho cifras y una letra." : "Introduce un NIE con X, Y o Z, siete cifras y una letra.";
+        ? "Introduce un DNI/NIF de ocho cifras y una letra." : "Introduce un NIE con X, Y o Z, siete cifras y una letra.";
       else {
         const numero = tipo === "NIE" ? "XYZ".indexOf(documento[0]) + documento.slice(1,-1) : documento.slice(0,-1);
         if ("TRWAGMYFPDXBNJZSQVHLCKE"[Number(numero) % 23] !== documento.slice(-1)) {
